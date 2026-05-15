@@ -39,9 +39,9 @@ The system acts as a reflective mirror, pattern observer, and cognitive organize
 | Charts | Recharts |
 | Flow Graph | `@xyflow/react` v12 |
 | AI | DeepSeek API (deepseek-chat) |
-| Database | Supabase (PostgreSQL) |
+| Database | MySQL |
 | Validation | Zod |
-| Hosting | Vercel |
+| Hosting | VPS (systemd + Nginx) |
 
 ---
 
@@ -49,10 +49,10 @@ The system acts as a reflective mirror, pattern observer, and cognitive organize
 
 ```mermaid
 graph TD
-    User[User] --> Gate[API Key Gate]
-    Gate --> Workspace[Reflection Workspace]
+    User[User] --> Auth[Auth Gate]
+    Auth --> Workspace[Reflection Workspace]
     Workspace --> API[Next.js API Routes]
-    API --> Supabase[(Supabase PostgreSQL)]
+    API --> MySQL[(MySQL)]
     API --> DeepSeek[DeepSeek API]
     DeepSeek --> API
     API --> Timeline[Timeline Charts]
@@ -77,15 +77,15 @@ reflections ──1:1──> emotional_states
 
 ### Prerequisites
 
-- Node.js 18+
-- A [Supabase](https://supabase.com) project
+- Node.js 20+
+- MySQL 5.7+ (local or remote)
 - A [DeepSeek](https://platform.deepseek.com) API key
 
-### Setup
+### Local Development
 
 ```bash
-git clone <repo-url>
-cd soulsync
+git clone https://github.com/confusedstardust/ReflectFlow.git
+cd ReflectFlow
 npm install
 cp .env.example .env.local
 ```
@@ -93,23 +93,52 @@ cp .env.example .env.local
 Fill in your `.env.local`:
 
 ```env
-DEEPSEEK_API_KEY=sk-your-key
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-anon-key
-GATE_API_KEY=your-chosen-access-key
+DEEPSEEK_API_KEY=sk-your-deepseek-api-key
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=your-mysql-password
+MYSQL_DATABASE=soulsync
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-### Database
+Run database migrations:
 
-Run the migration in `supabase/migrations/00001_initial_schema.sql` in your Supabase SQL Editor. For demo data, also run `supabase/seed.sql`.
+```bash
+mysql -u root -p < mysql/schema.sql
+mysql -u root -p < mysql/migrations/00002_auth.sql
+```
 
-### Development
+Start the dev server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Enter your `GATE_API_KEY` to access the app.
+Open [http://localhost:3000](http://localhost:3000). Register an account or continue as guest.
+
+---
+
+## Deployment (Linux Server)
+
+One-click deploy for Ubuntu/Debian with systemd + Nginx:
+
+```bash
+ssh your-server
+sudo bash deploy/deploy.sh
+```
+
+The script handles: Node.js + Nginx installation, git clone, `.env` setup, npm build, MySQL migrations, systemd service, and Nginx reverse proxy configuration.
+
+For updates after code changes, re-run the same script — it pulls, builds, migrates, and restarts automatically.
+
+Useful management commands:
+
+```bash
+systemctl status soulsync          # check service status
+journalctl -u soulsync -f          # tail logs
+systemctl restart soulsync         # restart app
+```
 
 ---
 
