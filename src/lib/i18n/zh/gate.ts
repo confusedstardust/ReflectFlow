@@ -1,5 +1,5 @@
 export default {
-  "gate.title": "ReflectFlow",
+  "gate.title": "SoulSync",
   "gate.loginTab": "登录",
   "gate.registerTab": "注册",
   "gate.guestTab": "访客",

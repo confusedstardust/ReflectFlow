@@ -2,8 +2,8 @@ export default {
   "landing.hero.line1": "AI 观察。",
   "landing.hero.line2": "你来诠释。",
   "landing.hero.desc":
-    "ReflectFlow 是一个人机共思界面。它探索 AI 如何支持自我觉察，同时不夺走你赋予意义的能力。",
-  "landing.hero.enter": "进入 ReflectFlow",
+    "SoulSync 是一个人机共思界面。它探索 AI 如何支持自我觉察，同时不夺走你赋予意义的能力。",
+  "landing.hero.enter": "进入 SoulSync",
   "landing.hero.github": "在 GitHub 上查看",
 
   "landing.how.title": "工作流程",
@@ -22,7 +22,7 @@ export default {
 
   "landing.philosophy.title": "不是治疗师。不是陪伴者。",
   "landing.philosophy.desc":
-    "ReflectFlow 是一个关于人机共思的探索。它研究 AI 如何参与自我反思而不取代人的诠释。系统充当一面镜子、模式观察者和认知整理者——永远不是治疗师、情绪权威或决策者。",
+    "SoulSync 是一个关于人机共思的探索。它研究 AI 如何参与自我反思而不取代人的诠释。系统充当一面镜子、模式观察者和认知整理者——永远不是治疗师、情绪权威或决策者。",
 
   "landing.features.title": "功能",
   "landing.feature.workspace.title": "反思写作空间",
@@ -49,5 +49,5 @@ export default {
 
   "landing.cta": "开始你的反思",
   "landing.footer":
-    "ReflectFlow — 一个人机共思界面。作为探索而构建，而非作为产品。",
+    "SoulSync — 一个人机共思界面。作为探索而构建，而非作为产品。",
 };

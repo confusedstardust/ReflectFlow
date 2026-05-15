@@ -1,8 +1,8 @@
-# ReflectFlow
+# SoulSync
 
 ## AI-assisted Reflection System for Human-centered Self-awareness
 
-**ReflectFlow** is a Human-AI Co-reflection Interface — an AI-assisted reflection platform that helps users observe emotional and cognitive patterns while preserving human interpretation and agency.
+**SoulSync** is a Human-AI Co-reflection Interface — an AI-assisted reflection platform that helps users observe emotional and cognitive patterns while preserving human interpretation and agency.
 
 > AI observes. You interpret.
 
@@ -10,7 +10,7 @@
 
 ## Philosophy
 
-ReflectFlow is not designed to diagnose, advise, or replace human judgment. Instead, it explores:
+SoulSync is not designed to diagnose, advise, or replace human judgment. Instead, it explores:
 
 **How can AI support self-reflection without taking ownership of meaning-making away from the user?**
 
@@ -85,7 +85,7 @@ reflections ──1:1──> emotional_states
 
 ```bash
 git clone <repo-url>
-cd reflectflow
+cd soulsync
 npm install
 cp .env.example .env.local
 ```
@@ -115,7 +115,7 @@ Open [http://localhost:3000](http://localhost:3000). Enter your `GATE_API_KEY` t
 
 ## Ethical Design
 
-ReflectFlow is designed with explicit ethical boundaries:
+SoulSync is designed with explicit ethical boundaries:
 
 - **AI does not diagnose** — The system never labels disorders, provides medical interpretation, or claims psychological authority
 - **AI surfaces patterns** — It focuses on recurring themes, emotional vocabulary, and reflection prompts

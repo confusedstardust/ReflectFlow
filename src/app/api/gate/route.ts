@@ -6,7 +6,7 @@ export async function POST(request: Request) {
 
   if (key === process.env.GATE_API_KEY) {
     const cookieStore = await cookies();
-    cookieStore.set("reflectflow_session", "authenticated", {
+    cookieStore.set("soulsync_session", "authenticated", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

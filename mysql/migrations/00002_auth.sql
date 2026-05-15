@@ -1,7 +1,7 @@
--- ReflectFlow — Auth migration
+-- SoulSync — Auth migration
 -- Run: mysql -u root -p < mysql/migrations/00002_auth.sql
 
-USE reflectflow;
+USE soulsync;
 
 CREATE TABLE users (
   id            CHAR(36) PRIMARY KEY,

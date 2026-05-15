@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export async function POST(request: Request) {
   const { lang } = await request.json();
   const cookieStore = await cookies();
-  cookieStore.set("reflectflow_lang", lang, {
+  cookieStore.set("soulsync_lang", lang, {
     httpOnly: false, // allow client-side read for initial value
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

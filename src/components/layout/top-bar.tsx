@@ -22,7 +22,7 @@ export function TopBar() {
     <>
       <header className="md:hidden flex items-center justify-between px-4 py-3 border-b border-calm-border bg-calm-surface">
         <span className="text-sm font-semibold text-calm-text tracking-tight">
-          ReflectFlow
+          SoulSync
         </span>
         <div className="flex items-center gap-1">
           <LangToggle />

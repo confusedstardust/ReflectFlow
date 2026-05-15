@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ReflectFlow — AI-assisted Self-reflection",
+  title: "SoulSync — AI-assisted Self-reflection",
   description:
     "An AI-assisted reflection platform that helps you observe emotional and cognitive patterns while preserving your interpretation and agency.",
 };
@@ -27,7 +27,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const langCookie = cookieStore.get("reflectflow_lang");
+  const langCookie = cookieStore.get("soulsync_lang");
   const initialLang: Language = (langCookie?.value as Language) || "zh";
 
   return (

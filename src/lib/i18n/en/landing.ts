@@ -2,8 +2,8 @@ export default {
   "landing.hero.line1": "AI observes.",
   "landing.hero.line2": "You interpret.",
   "landing.hero.desc":
-    "ReflectFlow is a Human-AI Co-reflection Interface. It explores how AI can support self-awareness without taking ownership of meaning-making away from you.",
-  "landing.hero.enter": "Enter ReflectFlow",
+    "SoulSync is a Human-AI Co-reflection Interface. It explores how AI can support self-awareness without taking ownership of meaning-making away from you.",
+  "landing.hero.enter": "Enter SoulSync",
   "landing.hero.github": "View on GitHub",
 
   "landing.how.title": "How it works",
@@ -22,7 +22,7 @@ export default {
 
   "landing.philosophy.title": "Not a therapist. Not a companion.",
   "landing.philosophy.desc":
-    "ReflectFlow is an exploration of Human-AI Co-reflection. It investigates how AI can participate in self-reflection without replacing human interpretation. The system acts as a mirror, pattern observer, and cognitive organizer — never as a therapist, emotional authority, or decision-maker.",
+    "SoulSync is an exploration of Human-AI Co-reflection. It investigates how AI can participate in self-reflection without replacing human interpretation. The system acts as a mirror, pattern observer, and cognitive organizer — never as a therapist, emotional authority, or decision-maker.",
 
   "landing.features.title": "Features",
   "landing.feature.workspace.title": "Reflection Workspace",
@@ -49,5 +49,5 @@ export default {
 
   "landing.cta": "Begin your reflection",
   "landing.footer":
-    "ReflectFlow — A Human-AI Co-reflection Interface. Built as an exploration, not a product.",
+    "SoulSync — A Human-AI Co-reflection Interface. Built as an exploration, not a product.",
 };

@@ -1,9 +1,9 @@
 export default {
   "settings.pageTitle": "Settings",
-  "settings.pageDesc": "Configure your ReflectFlow experience.",
-  "settings.aboutTitle": "About ReflectFlow",
+  "settings.pageDesc": "Configure your SoulSync experience.",
+  "settings.aboutTitle": "About SoulSync",
   "settings.aboutDesc1":
-    "ReflectFlow is an AI-assisted reflection platform. It helps you observe emotional and cognitive patterns while preserving your interpretation and agency.",
+    "SoulSync is an AI-assisted reflection platform. It helps you observe emotional and cognitive patterns while preserving your interpretation and agency.",
   "settings.aboutDesc2":
     "The AI acts as a mirror and pattern observer — never as a therapist, advisor, or authority. You are always the meaning-maker.",
   "settings.boundariesTitle": "AI Boundaries",

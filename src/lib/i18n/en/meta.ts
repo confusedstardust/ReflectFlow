@@ -1,5 +1,5 @@
 export default {
-  "meta.title": "ReflectFlow — AI-assisted Self-reflection",
+  "meta.title": "SoulSync — AI-assisted Self-reflection",
   "meta.description":
     "An AI-assisted reflection platform that helps you observe emotional and cognitive patterns while preserving your interpretation and agency.",
 

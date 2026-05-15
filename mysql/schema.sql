@@ -1,8 +1,8 @@
--- ReflectFlow — MySQL Schema (MySQL 5.7 compatible)
+-- SoulSync — MySQL Schema (MySQL 5.7 compatible)
 -- Run: mysql -u root -p < mysql/schema.sql
 
-CREATE DATABASE IF NOT EXISTS reflectflow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE reflectflow;
+CREATE DATABASE IF NOT EXISTS soulsync CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE soulsync;
 
 -- ============================================================
 -- TABLE 1: reflections

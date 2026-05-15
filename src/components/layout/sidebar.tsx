@@ -25,7 +25,7 @@ export function Sidebar() {
         href="/workspace"
         className="px-5 py-5 text-lg font-semibold tracking-tight text-calm-text hover:text-calm-accent transition-colors"
       >
-        ReflectFlow
+        SoulSync
       </Link>
 
       <nav className="flex-1 px-3 space-y-0.5">

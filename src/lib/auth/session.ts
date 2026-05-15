@@ -5,7 +5,7 @@ export interface Session {
   role: "user" | "guest";
 }
 
-const COOKIE_NAME = "reflectflow_session";
+const COOKIE_NAME = "soulsync_session";
 
 export async function getSession(): Promise<Session | null> {
   const jar = await cookies();
@@ -23,7 +23,7 @@ export async function getSession(): Promise<Session | null> {
 /** Extract userId from the raw Cookie header (for API routes) */
 export function getUserIdFromRequest(request: Request): string {
   const cookieHeader = request.headers.get("cookie") || "";
-  const match = cookieHeader.match(/reflectflow_session=([^;]+)/);
+  const match = cookieHeader.match(/soulsync_session=([^;]+)/);
   if (!match) throw new Error("Not authenticated");
   const decoded = decodeURIComponent(match[1]);
   const session = JSON.parse(decoded) as Session;

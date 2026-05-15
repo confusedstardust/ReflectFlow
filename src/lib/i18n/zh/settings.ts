@@ -1,9 +1,9 @@
 export default {
   "settings.pageTitle": "设置",
-  "settings.pageDesc": "配置你的 ReflectFlow 体验。",
-  "settings.aboutTitle": "关于 ReflectFlow",
+  "settings.pageDesc": "配置你的 SoulSync 体验。",
+  "settings.aboutTitle": "关于 SoulSync",
   "settings.aboutDesc1":
-    "ReflectFlow 是一个 AI 辅助的反思平台。它帮助你观察情绪和认知模式，同时保留你的诠释和自主权。",
+    "SoulSync 是一个 AI 辅助的反思平台。它帮助你观察情绪和认知模式，同时保留你的诠释和自主权。",
   "settings.aboutDesc2":
     "AI 充当一面镜子和模式观察者——永远不是治疗师、顾问或权威。你始终是意义的创造者。",
   "settings.boundariesTitle": "AI 边界",

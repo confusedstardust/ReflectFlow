@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
   );
 
   if (isProtected) {
-    const session = request.cookies.get("reflectflow_session");
+    const session = request.cookies.get("soulsync_session");
     if (!session?.value) {
       return NextResponse.redirect(new URL("/gate", request.url));
     }
@@ -27,7 +27,7 @@ export function proxy(request: NextRequest) {
 
   // Redirect authenticated USERS away from gate (guests can re-enter)
   if (pathname === "/gate") {
-    const session = request.cookies.get("reflectflow_session");
+    const session = request.cookies.get("soulsync_session");
     if (session?.value) {
       try {
         const parsed = JSON.parse(session.value);

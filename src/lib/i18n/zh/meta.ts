@@ -1,5 +1,5 @@
 export default {
-  "meta.title": "ReflectFlow — AI 辅助自我反思",
+  "meta.title": "SoulSync — AI 辅助自我反思",
   "meta.description":
     "一个 AI 辅助的反思平台，帮助你观察情绪和认知模式，同时保留你的诠释和自主权。",
 
