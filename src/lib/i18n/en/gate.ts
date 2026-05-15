@@ -1,0 +1,23 @@
+export default {
+  "gate.title": "ReflectFlow",
+  "gate.loginTab": "Sign in",
+  "gate.registerTab": "Register",
+  "gate.guestTab": "Guest",
+  "gate.username": "Username",
+  "gate.password": "Password",
+  "gate.confirmPassword": "Confirm password",
+  "gate.loginButton": "Sign in",
+  "gate.registerButton": "Create account",
+  "gate.guestButton": "Continue as guest",
+  "gate.guestDesc":
+    "Use all features anonymously. Your reflections will not be saved after you leave.",
+  "gate.checking": "Please wait...",
+  "gate.loginError": "Invalid username or password",
+  "gate.registerError": "Registration failed",
+  "gate.usernameTaken": "Username already taken",
+  "gate.passwordTooShort": "Password must be at least 6 characters",
+  "gate.passwordsNoMatch": "Passwords do not match",
+  "gate.registerSuccess": "Account created. Redirecting...",
+  "gate.switchToLogin": "Already have an account? Sign in",
+  "gate.switchToRegister": "Don't have an account? Register",
+};
