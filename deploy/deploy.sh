@@ -78,13 +78,30 @@ if [[ ! -f "${ENV_FILE}" ]]; then
   read -r -s -p "  MYSQL_PASSWORD:                        " MYSQL_PASSWORD
   echo ""
   read -r -p "  MYSQL_DATABASE      [soulsync]:          " MYSQL_DATABASE
-  read -r -p "  SITE_DOMAIN         [localhost]:        " SITE_DOMAIN
+  echo ""
+  echo "  Site URL — the full address users visit, e.g.:"
+  echo "    https://1.2.3.4/soulsync  (with subpath)"
+  echo "    http://1.2.3.4:3000       (root path)"
+  read -r -p "  SITE_URL:                               " SITE_URL
 
   MYSQL_HOST="${MYSQL_HOST:-localhost}"
   MYSQL_PORT="${MYSQL_PORT:-3306}"
   MYSQL_USER="${MYSQL_USER:-root}"
   MYSQL_DATABASE="${MYSQL_DATABASE:-soulsync}"
-  SITE_DOMAIN="${SITE_DOMAIN:-localhost}"
+
+  # Parse SITE_URL to extract host + optional path prefix
+  # e.g. https://1.2.3.4/soulsync → HOST=1.2.3.4, BASE_PATH=/soulsync
+  if [[ -z "${SITE_URL}" ]]; then
+    SITE_URL="http://localhost:3000"
+  fi
+  HOST_PORT="$(echo "${SITE_URL}" | sed -E 's|^[a-z]+://||' | sed 's|/.*||')"
+  RAW_PATH="$(echo "${SITE_URL}" | sed -E 's|^[a-z]+://[^/]+||')"
+  RAW_PATH="${RAW_PATH%%/}"
+  if [[ -n "${RAW_PATH}" ]]; then
+    BASE_PATH="${RAW_PATH}"
+  else
+    BASE_PATH=""
+  fi
 
   cat > "${ENV_FILE}" <<ENVEOF
 # SoulSync — Environment
@@ -94,7 +111,8 @@ MYSQL_PORT=${MYSQL_PORT}
 MYSQL_USER=${MYSQL_USER}
 MYSQL_PASSWORD=${MYSQL_PASSWORD}
 MYSQL_DATABASE=${MYSQL_DATABASE}
-NEXT_PUBLIC_SITE_URL=http://${SITE_DOMAIN}
+NEXT_PUBLIC_SITE_URL=${SITE_URL}
+NEXT_PUBLIC_BASE_PATH=${BASE_PATH}
 ENVEOF
   ok ".env.local created"
 else
@@ -154,10 +172,49 @@ ok "systemd service started"
 # ---- 7. Nginx ----
 log "Setting up Nginx..."
 
-cat > "${NGINX_SRC}" <<NGINXCONF
+if [[ -n "${BASE_PATH}" ]]; then
+  # Subpath deployment — e.g. /soulsync
+  NGINX_LOCATION="location ${BASE_PATH}/"
+  NGINX_PROXY_PASS="http://127.0.0.1:3000${BASE_PATH}/"
+  NGINX_STATIC_LOCATION="location ${BASE_PATH}/_next/static"
+  NGINX_STATIC_PROXY="http://127.0.0.1:3000${BASE_PATH}/_next/static"
+  cat > "${NGINX_SRC}" <<NGINXCONF
 server {
     listen 80;
-    server_name ${SITE_DOMAIN};
+    server_name ${HOST_PORT};
+
+    client_max_body_size 10m;
+
+    # Redirect /soulsync → /soulsync/
+    location = ${BASE_PATH} {
+        return 301 ${BASE_PATH}/;
+    }
+
+    ${NGINX_LOCATION} {
+        proxy_pass ${NGINX_PROXY_PASS};
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 120s;
+    }
+
+    ${NGINX_STATIC_LOCATION} {
+        proxy_pass ${NGINX_STATIC_PROXY};
+        proxy_cache_valid 200 7d;
+        add_header Cache-Control "public, max-age=604800, immutable";
+    }
+}
+NGINXCONF
+else
+  # Root-path deployment
+  cat > "${NGINX_SRC}" <<NGINXCONF
+server {
+    listen 80;
+    server_name ${HOST_PORT};
 
     client_max_body_size 10m;
 
@@ -180,6 +237,7 @@ server {
     }
 }
 NGINXCONF
+fi
 
 # Remove default site if present
 rm -f "${DEFAULT_NGINX_LINK}"
@@ -194,12 +252,12 @@ ok "Nginx configured"
 echo ""
 echo "  =========================================="
 echo "    SoulSync deploy complete!"
-echo "    http://${SITE_DOMAIN}"
+echo "    ${SITE_URL}"
 echo "  =========================================="
 echo ""
 echo "  Useful commands:"
-echo "    systemctl status ${APP_NAME}    # check service status"
-echo "    journalctl -u ${APP_NAME} -f    # tail logs"
-echo "    systemctl restart ${APP_NAME}   # restart app"
-echo "    bash ${SRC_DIR}/deploy/deploy.sh   # redeploy"
+echo "    systemctl status ${APP_NAME}     # check service status"
+echo "    journalctl -u ${APP_NAME} -f     # tail logs"
+echo "    systemctl restart ${APP_NAME}    # restart app"
+echo "    bash ${SRC_DIR}/deploy/deploy.sh # redeploy"
 echo ""
