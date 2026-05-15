@@ -12,6 +12,7 @@ import { InsightPanel } from "@/features/insights/components/insight-panel";
 import { InterpretationEditor } from "@/features/interpretation/components/interpretation-editor";
 import { CoReflectionView } from "@/features/interpretation/components/co-reflection-view";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { apiPath } from "@/lib/utils";
 import type { ReflectionRow, AIInsightRow, InterpretationRow } from "@/types/supabase";
 
 interface Props {
@@ -51,7 +52,7 @@ export function WorkspaceClient({ todayReflection, recentReflections }: Props) {
     }, 2000);
 
     try {
-      const res = await fetch("/api/insights", {
+      const res = await fetch(apiPath("/api/insights"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reflectionId: reflection.id }),
@@ -71,7 +72,7 @@ export function WorkspaceClient({ todayReflection, recentReflections }: Props) {
   }
 
   async function handleCreateReflection() {
-    const res = await fetch("/api/reflections", {
+    const res = await fetch(apiPath("/api/reflections"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ content: "" }),

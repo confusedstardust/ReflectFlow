@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { LangToggle } from "@/components/shared/lang-toggle";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { apiPath } from "@/lib/utils";
 
 type Tab = "login" | "register" | "guest";
 
@@ -34,7 +35,7 @@ export default function GatePage() {
     setLoading(true);
     setError("");
 
-    const res = await fetch("/api/auth/login", {
+    const res = await fetch(apiPath("/api/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -64,7 +65,7 @@ export default function GatePage() {
     }
     setLoading(true);
 
-    const res = await fetch("/api/auth/register", {
+    const res = await fetch(apiPath("/api/auth/register"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -84,7 +85,7 @@ export default function GatePage() {
     setLoading(true);
     setError("");
 
-    const res = await fetch("/api/auth/guest", { method: "POST" });
+    const res = await fetch(apiPath("/api/auth/guest"), { method: "POST" });
     if (res.ok) {
       router.push("/workspace");
     } else {

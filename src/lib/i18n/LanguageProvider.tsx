@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 import type { Language } from "./index";
 import { t as translate } from "./index";
+import { apiPath } from "@/lib/utils";
 
 interface LanguageContextValue {
   lang: Language;
@@ -24,7 +25,7 @@ export function LanguageProvider({
   const setLang = useCallback(async (newLang: Language) => {
     setLangState(newLang);
     // Persist to cookie via API
-    await fetch("/api/lang", {
+    await fetch(apiPath("/api/lang"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang: newLang }),

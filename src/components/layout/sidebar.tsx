@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PenLine, TrendingUp, Lightbulb, GitGraph, LogOut, Settings } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, apiPath } from "@/lib/utils";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { LangToggle } from "@/components/shared/lang-toggle";
 
@@ -55,7 +55,7 @@ export function Sidebar() {
       </div>
 
       <div className="px-5 py-3 border-t border-calm-border">
-        <form action="/api/auth/signout" method="POST">
+        <form action={apiPath("/api/auth/signout")} method="POST">
           <button
             type="submit"
             className="flex items-center gap-2 text-sm text-calm-muted hover:text-calm-text transition-colors w-full"

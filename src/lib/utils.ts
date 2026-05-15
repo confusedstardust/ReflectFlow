@@ -1,3 +1,9 @@
+/** Prepend basePath to any client-side fetch URL (e.g. /soulsync/api/reflections) */
+export function apiPath(path: string): string {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  return `${base}${path}`;
+}
+
 export function cn(...classes: (string | undefined | false | null)[]) {
   return classes.filter(Boolean).join(" ");
 }

@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/LanguageProvider";
+import { apiPath } from "@/lib/utils";
 import type { InterpretationRow } from "@/types/supabase";
 
 interface Props {
@@ -22,7 +23,7 @@ export function InterpretationEditor({ reflectionId, onSave }: Props) {
     if (!content.trim()) return;
     setSaving(true);
 
-    const res = await fetch(`/api/reflections/${reflectionId}`, {
+    const res = await fetch(apiPath(`/api/reflections/${reflectionId}`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ interpretation: content }),

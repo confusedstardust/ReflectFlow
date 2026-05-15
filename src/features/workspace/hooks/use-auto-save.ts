@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { apiPath } from "@/lib/utils";
 
 type SaveStatus = "saved" | "saving" | "unsaved" | "error";
 
@@ -27,7 +28,7 @@ export function useAutoSave(
     setStatus("saving");
 
     try {
-      const res = await fetch(`/api/reflections/${reflectionId}`, {
+      const res = await fetch(apiPath(`/api/reflections/${reflectionId}`), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: contentRef.current }),
